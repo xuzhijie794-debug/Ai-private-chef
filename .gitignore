@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.langgraph_api/
+.idea/
+.vscode/
+app/db/
+resources/
+*.db*
+*.sqlite*
+*.log
+*.ipynb
+*.map

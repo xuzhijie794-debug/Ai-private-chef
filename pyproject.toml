@@ -1,0 +1,28 @@
+[project]
+name = "langchain-demo"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "ipykernel>=7.3.0",
+    "ipywidgets>=8.1.9",
+    "langchain>=1.4.7",
+    "langchain-community>=0.4.2",
+    "langchain-openai>=1.7.3",
+    "langchain-tavily>=0.2.18",
+    "langchain-ollama>=1.1.0",
+    "langgraph-checkpoint-sqlite>=3.1.3",
+    "python-dotenv>=1.2.4",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "alibabacloud-oss-v2>=0.2.0",
+    "pillow>=11.1.0",
+    "pillow-heif>=1.1.0",
+]
+
+[project.optional-dependencies]
+# zhipuai 钉死了 pyjwt<2.9，和 langgraph dev 服务器需要的 pyjwt>=2.10 冲突，
+# 所以只给 notebook 单独装（会降级 pyjwt），别和 langgraph dev 放同一个环境
+notebooks = ["zhipuai>=2.1.5.20250825"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
